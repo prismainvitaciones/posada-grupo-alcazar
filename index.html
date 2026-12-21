@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posada Navideña 2027 · Grupo Alcázar</title>
+<meta name="description" content="Viernes 17 de diciembre · 7:00 PM · Toca para ver tu invitación 🎄">
+<meta property="og:image" content="https://posada-grupo-alcazar.prismainvitaciones.workers.dev/preview-posada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://posada-grupo-alcazar.prismainvitaciones.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://posada-grupo-alcazar.prismainvitaciones.workers.dev/preview-posada.jpg">
+<meta property="og:title" content="Posada Navideña 2027 · Grupo Alcázar">
+<meta property="og:description" content="Celebremos juntos un año de logros. Viernes 17 de diciembre · 7:00 PM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #0E2720;
+    --verde2: #15352C;
+    --dorado: #C9A45C;
+    --dorado-claro: #E6CF9A;
+    --rojo: #A8323A;
+    --crema: #F6F0E4;
+    --texto: rgba(246,240,228,0.75);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--verde); color: var(--crema); font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+  /* Nieve sutil */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flake { position: absolute; top: -10px; border-radius: 50%; background: rgba(255,255,255,0.7); animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(110vh) translateX(30px); } }
+
+  section { position: relative; z-index: 2; padding: 90px 24px; text-align: center; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .label { font-size: 0.72rem; letter-spacing: 5px; text-transform: uppercase; color: var(--dorado); margin-bottom: 14px; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.1; margin-bottom: 20px; }
+  h2 em { color: var(--dorado-claro); font-style: italic; }
+  p { color: var(--texto); }
+  .divider { width: 60px; height: 1px; background: var(--dorado); margin: 26px auto; opacity: .7; }
+
+  /* Portada */
+  #portada { overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(201,164,92,0.16), transparent 70%), var(--verde); }
+  .logo { width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid var(--dorado); display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.9rem; color: var(--dorado); letter-spacing: 2px; margin: 0 auto 18px; }
+  .empresa { font-size: 0.8rem; letter-spacing: 6px; text-transform: uppercase; color: var(--texto); margin-bottom: 40px; }
+  .titulo { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: clamp(3.2rem, 14vw, 5.6rem); line-height: 0.95; }
+  .titulo span { display: block; font-style: italic; font-weight: 500; color: var(--dorado-claro); font-size: 0.55em; margin-top: 10px; }
+  .fecha { margin-top: 28px; font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; color: var(--crema); }
+  .btn-musica { margin-top: 40px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; border-radius: 50px;
+    border: 1px solid var(--dorado); background: transparent; color: var(--dorado-claro); font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 1px; cursor: pointer; transition: all .3s; }
+  .btn-musica:hover, .btn-musica.on { background: var(--dorado); color: var(--verde); }
+  .desliza { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--texto); animation: bob 2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+
+  /* Serie de luces navideñas */
+  .luces { position: absolute; top: 0; left: 0; right: 0; height: 90px; pointer-events: none; z-index: 3; }
+  .luces svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foco { position: absolute; width: 11px; height: 15px; margin-left: -5.5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: brillo 2.4s ease-in-out infinite; }
+  .foco::before { content: ''; position: absolute; top: -4px; left: 3px; width: 5px; height: 5px; background: #3a4a42; border-radius: 1px; }
+  @keyframes brillo { 0%,100% { opacity: .45; filter: brightness(.8); } 50% { opacity: 1; filter: brightness(1.25); } }
+
+  /* Mensaje */
+  #mensaje { background: var(--verde2); }
+  .firma { margin-top: 26px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--dorado-claro); }
+  .firma small { display: block; font-family: 'Inter', sans-serif; font-style: normal; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--texto); margin-top: 4px; }
+
+  /* Cuenta regresiva */
+  .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 460px; margin: 10px auto 0; }
+  .cd-box { border: 1px solid rgba(201,164,92,0.4); border-radius: 14px; padding: 18px 6px; background: rgba(255,255,255,0.03); }
+  .cd-num { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 2.4rem; line-height: 1; color: var(--crema); }
+  .cd-lbl { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--dorado); margin-top: 6px; }
+
+  /* Programa */
+  #programa { background: var(--verde2); }
+  .timeline { text-align: left; max-width: 480px; margin: 10px auto 0; border-left: 1px solid rgba(201,164,92,0.45); padding-left: 28px; }
+  .t-item { position: relative; padding-bottom: 28px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before { content: ''; position: absolute; left: -33px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--dorado); }
+  .t-hora { font-size: 0.75rem; letter-spacing: 2px; color: var(--dorado); font-weight: 600; }
+  .t-titulo { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.35rem; color: var(--crema); line-height: 1.3; }
+  .t-desc { font-size: 0.88rem; }
+
+  /* Detalles */
+  .detalles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 10px; text-align: left; }
+  .det { padding: 24px; border-radius: 16px; border: 1px solid rgba(201,164,92,0.3); background: rgba(255,255,255,0.03); }
+  .det h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.3rem; color: var(--dorado-claro); margin-bottom: 6px; }
+  .det p { font-size: 0.88rem; }
+  .colores { display: flex; gap: 8px; margin-top: 12px; }
+  .colores span { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); }
+
+  /* Ubicación */
+  #ubicacion { background: var(--verde2); }
+  .mapa { display: block; width: 100%; height: 260px; border: 1px solid rgba(201,164,92,0.3); border-radius: 16px; margin-top: 10px; background: #1B4236; }
+  .lugar { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.5rem; color: var(--crema); }
+  .btn { display: inline-block; margin-top: 18px; padding: 13px 30px; border-radius: 50px; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; transition: all .3s; }
+  .btn-borde { border: 1px solid var(--dorado); color: var(--dorado-claro); }
+  .btn-borde:hover { background: var(--dorado); color: var(--verde); }
+  .btn-lleno { background: var(--dorado); color: var(--verde); border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 600; }
+  .btn-lleno:hover { background: var(--dorado-claro); }
+
+  /* Confirmación */
+  form { max-width: 420px; margin: 10px auto 0; text-align: left; display: flex; flex-direction: column; gap: 14px; }
+  label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--dorado); }
+  input, select { width: 100%; margin-top: 6px; padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(201,164,92,0.4); background: rgba(255,255,255,0.05);
+    color: var(--crema); font-family: 'Inter', sans-serif; font-size: 0.95rem; }
+  select option { color: #111; }
+  form .btn { text-align: center; margin-top: 8px; }
+  .nota { font-size: 0.8rem; margin-top: 14px; text-align: center; }
+
+  footer { position: relative; z-index: 2; padding: 50px 24px; text-align: center; font-size: 0.75rem; letter-spacing: 2px; color: var(--texto); border-top: 1px solid rgba(201,164,92,0.2); }
+  footer strong { color: var(--dorado); font-weight: 500; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+<audio id="musica" src="musica.mp3" loop preload="none"></audio>
+
+<!-- PORTADA -->
+<section id="portada">
+  <div class="luces" id="luces" aria-hidden="true"></div>
+  <div class="logo">GA</div>
+  <p class="empresa">Grupo Alcázar</p>
+  <h1 class="titulo">Posada<span>Navideña 2027</span></h1>
+  <p class="fecha">Viernes 17 de diciembre <span style="white-space:nowrap">· 7:00 PM</span></p>
+  <button class="btn-musica" id="btnMusica" type="button">♪ Escuchar música</button>
+  <p class="desliza">Desliza</p>
+</section>
+
+<!-- MENSAJE -->
+<section id="mensaje">
+  <div class="wrap reveal">
+    <p class="label">Un mensaje para ti</p>
+    <h2>Celebremos juntos<br><em>un año de logros</em></h2>
+    <p>Este año crecimos, enfrentamos retos y alcanzamos metas gracias al compromiso de cada persona que forma parte de este equipo. Queremos agradecerte como mejor sabemos: compartiendo una noche de convivencia, buena comida y tradición mexicana.</p>
+    <p class="firma">Lic. Andrea Salgado<small>Directora General</small></p>
+  </div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section id="cuenta">
+  <div class="wrap reveal">
+    <p class="label">Faltan</p>
+    <h2>La cuenta regresiva<br><em>ya comenzó</em></h2>
+    <div class="countdown">
+      <div class="cd-box"><div class="cd-num" id="dias">00</div><div class="cd-lbl">Días</div></div>
+      <div class="cd-box"><div class="cd-num" id="horas">00</div><div class="cd-lbl">Horas</div></div>
+      <div class="cd-box"><div class="cd-num" id="minutos">00</div><div class="cd-lbl">Min</div></div>
+      <div class="cd-box"><div class="cd-num" id="segundos">00</div><div class="cd-lbl">Seg</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMA -->
+<section id="programa">
+  <div class="wrap reveal">
+    <p class="label">Programa</p>
+    <h2>Así será <em>nuestra noche</em></h2>
+    <div class="timeline">
+      <div class="t-item"><p class="t-hora">7:00 PM</p><p class="t-titulo">Recepción y bienvenida</p><p class="t-desc">Ponche caliente y foto en el photobooth navideño.</p></div>
+      <div class="t-item"><p class="t-hora">7:45 PM</p><p class="t-titulo">Mensaje de Dirección</p><p class="t-desc">Un brindis por los logros del año.</p></div>
+      <div class="t-item"><p class="t-hora">8:00 PM</p><p class="t-titulo">Cena navideña</p><p class="t-desc">Menú tradicional con opción vegetariana.</p></div>
+      <div class="t-item"><p class="t-hora">9:00 PM</p><p class="t-titulo">Reconocimientos al equipo</p><p class="t-desc">Celebramos a quienes hicieron la diferencia este año.</p></div>
+      <div class="t-item"><p class="t-hora">9:45 PM</p><p class="t-titulo">Rifa de regalos y piñata</p><p class="t-desc">Cada colaborador participa con su gafete.</p></div>
+      <div class="t-item"><p class="t-hora">10:30 PM</p><p class="t-titulo">Baile y convivencia</p><p class="t-desc">Hasta la 1:00 AM.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETALLES -->
+<section id="detalles">
+  <div class="wrap reveal">
+    <p class="label">Toma nota</p>
+    <h2>Detalles <em>importantes</em></h2>
+    <div class="detalles">
+      <div class="det">
+        <h3>Código de vestimenta</h3>
+        <p>Casual elegante con un toque navideño.</p>
+        <div class="colores"><span style="background:#A8323A"></span><span style="background:#1F5A45"></span><span style="background:#C9A45C"></span><span style="background:#F6F0E4"></span></div>
+      </div>
+      <div class="det">
+        <h3>Intercambio de regalos</h3>
+        <p>Monto sugerido de $500. Trae tu regalo envuelto y con una etiqueta con tu nombre.</p>
+      </div>
+      <div class="det">
+        <h3>Acompañantes</h3>
+        <p>Puedes asistir con un acompañante. Indícalo al confirmar tu asistencia.</p>
+      </div>
+      <div class="det">
+        <h3>Estacionamiento</h3>
+        <p>Sin costo dentro del recinto. Te pedimos manejar con responsabilidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <div class="wrap reveal">
+    <p class="label">¿Dónde?</p>
+    <h2>Te esperamos <em>aquí</em></h2>
+    <p class="lugar">Jardín de Eventos La Arboleda</p>
+    <p>Tizayuca, Hidalgo</p>
+    <iframe class="mapa" loading="lazy" title="Mapa del lugar del evento" src="https://maps.google.com/maps?q=19.8378,-98.9811&z=15&output=embed"></iframe>
+    <a class="btn btn-borde" href="https://www.google.com/maps/search/?api=1&query=Tizayuca%2C%20Hidalgo" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+</section>
+
+<!-- CONFIRMACIÓN -->
+<section id="confirmar">
+  <div class="wrap reveal">
+    <p class="label">Tu lugar te espera</p>
+    <h2>Confirma tu <em>asistencia</em></h2>
+    <p>Por favor confirma antes del lunes 13 de diciembre.</p>
+    <form id="formConfirmar">
+      <div><label for="nombre">Nombre completo</label><input id="nombre" type="text" required placeholder="Tu nombre"></div>
+      <div><label for="area">Área o departamento</label><input id="area" type="text" placeholder="Ej. Ventas, Finanzas"></div>
+      <div><label for="asistencia">¿Asistirás?</label>
+        <select id="asistencia">
+          <option>Sí, asistiré</option>
+          <option>Sí, asistiré con acompañante</option>
+          <option>No podré asistir</option>
+        </select>
+      </div>
+      <button class="btn btn-lleno" type="submit">Confirmar por WhatsApp</button>
+    </form>
+    <p class="nota">Tu confirmación llega directo a Recursos Humanos.</p>
+  </div>
+</section>
+
+<footer>
+  ✦ Grupo Alcázar · Posada Navideña 2027 ✦<br><br>
+  Invitación diseñada por <strong>Prisma Invitaciones</strong>
+</footer>
+
+<script>
+  // Número de WhatsApp de quien recibe las confirmaciones (cambiar por el real)
+  const WHATSAPP_RH = '5215500000000';
+  const FECHA_EVENTO = new Date('2027-12-17T19:00:00-06:00');
+
+  // Nieve
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 40; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    const s = Math.random() * 3 + 1.5;
+    f.style.width = s + 'px'; f.style.height = s + 'px';
+    f.style.left = Math.random() * 100 + '%';
+    f.style.opacity = Math.random() * 0.6 + 0.2;
+    f.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    f.style.animationDelay = (Math.random() * -18) + 's';
+    snow.appendChild(f);
+  }
+
+
+  // Serie de luces: cables y focos que parpadean
+  (function(){
+    const cont = document.getElementById('luces');
+    const swags = window.innerWidth < 600 ? 3 : 5, porSwag = window.innerWidth < 600 ? 5 : 6, caida = 34, base = 6;
+    let d = '';
+    for (let k = 0; k < swags; k++) {
+      const x0 = k * 100 / swags, x1 = (k + 1) * 100 / swags;
+      d += 'M' + x0 + ',' + base + ' Q' + (x0 + x1) / 2 + ',' + (base + caida * 2) + ' ' + x1 + ',' + base + ' ';
+    }
+    cont.innerHTML = '<svg viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" fill="none" stroke="#3a4a42" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>';
+    const colores = ['#E5484D', '#F2C14E', '#4CC38A', '#5AB0F0'];
+    let n = 0;
+    for (let k = 0; k < swags; k++) {
+      for (let j = 1; j < porSwag; j++) {
+        const t = j / porSwag, x = (k + t) * 100 / swags, y = base + caida * 4 * t * (1 - t);
+        const f = document.createElement('span');
+        f.className = 'foco';
+        const c = colores[n % colores.length];
+        f.style.left = x + '%'; f.style.top = (y + 2) + 'px';
+        f.style.background = c; f.style.boxShadow = '0 0 10px 3px ' + c + '99';
+        f.style.animationDelay = (n % 4) * 0.6 + 's';
+        cont.appendChild(f); n++;
+      }
+    }
+  })();
+
+  // Música
+  const audio = document.getElementById('musica');
+  const btnMusica = document.getElementById('btnMusica');
+  btnMusica.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().then(() => { btnMusica.textContent = '❚❚ Pausar música'; btnMusica.classList.add('on'); }).catch(() => {});
+    } else {
+      audio.pause(); btnMusica.textContent = '♪ Escuchar música'; btnMusica.classList.remove('on');
+    }
+  });
+
+  // Cuenta regresiva
+  const pad = n => String(n).padStart(2, '0');
+  function actualizar() {
+    const diff = Math.max(0, FECHA_EVENTO - new Date());
+    document.getElementById('dias').textContent = pad(Math.floor(diff / 86400000));
+    document.getElementById('horas').textContent = pad(Math.floor(diff / 3600000) % 24);
+    document.getElementById('minutos').textContent = pad(Math.floor(diff / 60000) % 60);
+    document.getElementById('segundos').textContent = pad(Math.floor(diff / 1000) % 60);
+  }
+  actualizar(); setInterval(actualizar, 1000);
+
+  // Confirmación por WhatsApp
+  document.getElementById('formConfirmar').addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const area = document.getElementById('area').value.trim();
+    const asistencia = document.getElementById('asistencia').value;
+    let msg = 'Hola, confirmo para la Posada Navideña 2027.\nNombre: ' + nombre;
+    if (area) msg += '\nÁrea: ' + area;
+    msg += '\nRespuesta: ' + asistencia;
+    window.open('https://wa.me/' + WHATSAPP_RH + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // Animación al hacer scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
